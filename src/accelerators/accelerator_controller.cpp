@@ -207,6 +207,10 @@ bool AcceleratorController::canPerformAction(AcceleratorAction action,
     case AcceleratorAction::BrightnessUp:
     case AcceleratorAction::KeyboardBrightnessDown:
     case AcceleratorAction::KeyboardBrightnessUp:
+    case AcceleratorAction::OpenDefaultBrowser:
+    case AcceleratorAction::OpenFileManager:
+    case AcceleratorAction::OpenOnePassword:
+    case AcceleratorAction::OpenTerminal:
         return true;
     }
     return false;
@@ -351,6 +355,18 @@ void AcceleratorController::performAction(AcceleratorAction action, const Accele
         break;
     case AcceleratorAction::KeyboardBrightnessUp:
         commands::keyboardBrightnessUp(m_context);
+        break;
+    case AcceleratorAction::OpenDefaultBrowser:
+        commands::openDefaultBrowser(m_context);
+        break;
+    case AcceleratorAction::OpenFileManager:
+        commands::launchApp(m_context, "cutefish-filemanager");
+        break;
+    case AcceleratorAction::OpenOnePassword:
+        commands::launchApp(m_context, "1password");
+        break;
+    case AcceleratorAction::OpenTerminal:
+        commands::launchApp(m_context, "cutefish-terminal");
         break;
     }
 }

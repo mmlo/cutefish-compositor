@@ -34,6 +34,10 @@ struct AcceleratorData {
 // is fullscreen.
 inline constexpr auto kAcceleratorData = std::to_array<AcceleratorData>({
         {false, XKB_KEY_Super_L, NoModifier, AcceleratorAction::ToggleAppList},
+        {true, XKB_KEY_Return, MetaDown | ShiftDown, AcceleratorAction::OpenDefaultBrowser},
+        {true, XKB_KEY_f, ControlDown | ShiftDown, AcceleratorAction::OpenFileManager},
+        {true, XKB_KEY_slash, MetaDown | ShiftDown, AcceleratorAction::OpenOnePassword},
+        {true, XKB_KEY_Return, MetaDown, AcceleratorAction::OpenTerminal},
         {true, XKB_KEY_l, MetaDown, AcceleratorAction::LockScreen},
 
         {true, XKB_KEY_Tab, AltDown, AcceleratorAction::CycleForwardMru},

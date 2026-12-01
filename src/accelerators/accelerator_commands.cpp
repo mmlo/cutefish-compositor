@@ -12,6 +12,7 @@
 #include <cstdint>
 
 #include "accelerators/accelerator_delegate.h"
+#include "base/process.h"
 #include "display/display_manager.h"
 #include "session/screen_saver_service.h"
 #include "session/session_controller.h"
@@ -376,4 +377,30 @@ void toggleAssignToAllDesks(const CommandContext &context)
     desks->setVisibleOnAllDesks(window, !desks->isVisibleOnAllDesks(window));
 }
 
+} // namespace cutefish::accelerators::commands
+
+namespace cutefish::accelerators::commands {
+void launchApp(const CommandContext &, const std::string &program)
+{
+    base::Process::startDetached(program);
+}
+
+void openDefaultBrowser(const CommandContext &)
+{
+    // Respeita o navegador padrão definido pelo usuário (mimeapps / xdg-settings)
+    // com fallback automático para os navegadores instalados.
+    const std::string script =
+        "d=$(xdg-settings get default-web-browser 2>/dev/null || true); "
+        "if [ -n \"$d\" ]; then "
+        "  for dir in \"$HOME/.local/share/applications\" /usr/local/share/applications /usr/share/applications; do "
+        "    if [ -f \"$dir/$d\" ]; then "
+        "      exec gio launch \"$dir/$d\" 2>/dev/null || true; "
+        "    fi; "
+        "  done; "
+        "fi; "
+        "for b in brave firefox chromium google-chrome-stable vivaldi-stable opera microsoft-edge-stable; do "
+        "  if command -v \"$b\" >/dev/null 2>&1; then exec \"$b\"; fi; "
+        "done";
+    base::Process::startDetached("/bin/sh", {"-c", script});
+}
 } // namespace cutefish::accelerators::commands

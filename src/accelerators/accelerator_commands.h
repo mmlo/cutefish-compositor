@@ -87,6 +87,8 @@ void brightnessDown(const CommandContext &context);
 void brightnessUp(const CommandContext &context);
 void keyboardBrightnessDown(const CommandContext &context);
 void keyboardBrightnessUp(const CommandContext &context);
+void launchApp(const CommandContext &context, const std::string &program);
+void openDefaultBrowser(const CommandContext &context);
 
 } // namespace commands
 } // namespace cutefish::accelerators

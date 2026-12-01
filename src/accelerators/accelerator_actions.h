@@ -76,6 +76,11 @@ enum class AcceleratorAction : uint32_t {
     BrightnessUp,
     KeyboardBrightnessDown,
     KeyboardBrightnessUp,
+
+    OpenDefaultBrowser,
+    OpenFileManager,
+    OpenOnePassword,
+    OpenTerminal,
 };
 
 using AcceleratorActionId = uint32_t;
